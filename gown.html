@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Gown · Poison Ivy Dress Hire</title>
+<meta name="claude:search" content="A gown detail page for a ball gown and semi-formal dress hire boutique. A large photo of the gown on a soft colour stage with numbered detail points, size buttons, a 4 or 8 day hire choice and a month calendar that shows when the gown is booked, with suggestions of gowns free that night. Like a fashion product page with an availability calendar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Ballet:opsz@16..72&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#111;--mute:#5e5556;--blush:#FBE4E1;--rose:#F8C9C6;--deep:#B26F6A;--line:#ead9d6;--tint:#f6eeec;--serif:"Cormorant Garamond",Georgia,serif;--sans:Montserrat,system-ui,sans-serif;--script:Ballet,"Cormorant Garamond",cursive}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:clip}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.05;margin:0}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(4vw,16px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;background:var(--ink);color:#fff;border:0;border-radius:999px;font-weight:500;letter-spacing:.01em;text-decoration:none;white-space:nowrap}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.note{font-size:13px;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* nav, same as the homepage */
+.bar{background:var(--blush);text-align:center;font-size:13px;padding:8px 16px}
+nav{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;min-height:76px;gap:16px}
+nav .l{display:flex;gap:28px;font-size:14px}
+nav a{text-decoration:none}
+nav .l a:hover{text-decoration:underline;text-underline-offset:6px}
+nav .logo img{height:58px;width:auto;display:block}
+nav .r{justify-self:end}
+nav .r .btn{min-height:42px;padding:0 20px;font-size:14px}
+@media(max-width:860px){nav .l{display:none}nav .wrap{grid-template-columns:auto 1fr}nav .logo img{height:44px}}
+@media(max-width:420px){nav .r .btn{padding:0 14px;font-size:13px}}
+
+/* crumbs */
+.crumbs{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:56px;font-size:14px}
+.crumbs a{text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+.crumbs a:hover{text-decoration:underline;text-underline-offset:5px}
+.pn{display:flex;align-items:center;gap:4px;color:var(--mute)}
+.pn a{width:44px;justify-content:center;border-radius:50%;font-size:20px;color:var(--ink)}
+.pn a:hover{background:var(--tint);text-decoration:none}
+
+/* layout */
+.gown{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:start;padding-bottom:clamp(40px,6vw,88px)}
+@media(max-width:860px){.gown{grid-template-columns:1fr;gap:0}}
+
+/* stage */
+.stage{position:sticky;top:96px;height:calc(100vh - 190px);min-height:540px;max-height:860px;border-radius:24px;overflow:hidden;background:var(--stage);display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center;isolation:isolate}
+.stage.photo .word,.stage.photo .floor{display:none}
+.stage .word{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;font:300 italic clamp(110px,16vw,260px)/1 var(--serif);color:var(--wordc);opacity:.8;white-space:nowrap;z-index:-1}
+.stage .floor{position:absolute;left:0;right:0;bottom:0;height:30%;background:linear-gradient(to bottom,transparent,rgba(255,255,255,.55));z-index:-1}
+.fig{position:relative;height:calc(100% - 110px);margin-top:-30px;transition:transform .28s ease,opacity .28s ease;transform-style:preserve-3d}
+.fig.turn{transform:perspective(1200px) rotateY(90deg);opacity:.3}
+.fig img{height:100%;width:auto;display:block;user-select:none;-webkit-user-drag:none}
+.fig.cut img{filter:drop-shadow(0 18px 18px rgba(60,30,30,.18))}
+.fig.cut::after{content:"";position:absolute;left:12%;right:12%;bottom:-10px;height:22px;border-radius:50%;background:radial-gradient(rgba(80,40,40,.28),transparent 70%);z-index:-1}
+.fig.photo{position:absolute;inset:0;height:100%;margin:0}
+.fig.photo img{width:100%;height:100%;object-fit:cover;object-position:50% 8%}
+.fig.photo .hs{display:none}
+.hs{position:absolute;width:32px;height:32px;margin:-16px 0 0 -16px;border-radius:50%;background:#fff;border:0;font:600 12px var(--sans);display:grid;place-items:center;box-shadow:0 2px 10px rgba(0,0,0,.18);padding:0}
+.hs::before{content:"";position:absolute;inset:-6px;border-radius:50%;border:1px solid rgba(255,255,255,.9);animation:pulse 2s infinite}
+.hs::after{content:"";position:absolute;inset:-6px}
+@keyframes pulse{from{transform:scale(.8);opacity:1}to{transform:scale(1.6);opacity:0}}
+.hs span{color:var(--ink);position:absolute;left:40px;top:50%;transform:translateY(-50%);background:#fff;border-radius:999px;padding:4px 12px;font:500 12px var(--sans);white-space:nowrap;opacity:0;transition:opacity .2s;pointer-events:none}
+.hs.left span{left:auto;right:40px}
+.hs:hover span,.hs:focus-visible span,.hs.on span{opacity:1}
+.hs.on{background:var(--ink);color:#fff}
+.views{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);display:flex;gap:4px;background:rgba(255,255,255,.85);border-radius:999px;padding:5px}
+.views button{min-height:40px;padding:0 16px;border:0;border-radius:999px;background:none;font-size:13px;font-weight:500;white-space:nowrap}
+.views button[aria-pressed=true]{background:var(--ink);color:#fff}
+@media(max-width:860px){
+ .stage{position:relative;top:auto;height:min(76vh,640px);min-height:460px;border-radius:0;margin-inline:calc(-1*max(4vw,16px))}
+ .fig{height:calc(100% - 96px);margin-top:20px}
+ .views{top:14px;bottom:auto}
+}
+
+/* info */
+.info h1{font-size:clamp(42px,5vw,64px);font-weight:300}
+.info .by{margin-top:8px;color:var(--mute);font-size:14px}
+.from{display:flex;align-items:baseline;gap:10px;margin-top:18px}
+.from b{font:400 40px/1 var(--serif)}
+.from span{font-size:14px;color:var(--mute)}
+.sec{border-top:1px solid var(--line);margin-top:28px;padding-top:22px}
+.sec h2{font-size:28px;font-weight:400;margin-bottom:14px}
+.feat{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.feat button{width:100%;display:flex;gap:12px;align-items:center;min-height:48px;padding:8px 14px;border:1px solid var(--line);border-radius:12px;background:none;text-align:left}
+.feat button b{width:26px;height:26px;border-radius:50%;background:var(--blush);display:grid;place-items:center;font-size:12px;flex:none}
+.feat button[aria-pressed=true]{border-color:var(--ink)}
+.feat button[aria-pressed=true] b{background:var(--ink);color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.size{min-height:48px;min-width:56px;padding:0 18px;border-radius:999px;border:0;background:var(--blush);font-weight:500}
+.size[aria-pressed=true]{background:var(--ink);color:#fff}
+.len{min-height:48px;padding:0 22px;border-radius:999px;border:1px solid var(--ink);background:#fff}
+.len[aria-pressed=true]{background:var(--ink);color:#fff}
+.sub{font-size:14px;color:var(--mute);margin:0 0 14px}
+
+/* calendar */
+.cal{border:1px solid var(--line);border-radius:20px;padding:14px}
+.cal .hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.cal .hd b{font:400 24px var(--serif)}
+.cal .hd button{width:44px;height:44px;border-radius:50%;border:0;background:none;font-size:20px}
+.cal .hd button:hover:not(:disabled){background:var(--tint)}
+.cal .hd button:disabled{opacity:.25;cursor:default}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center}
+.grid .wd{font-size:12px;color:var(--mute);padding:4px 0 6px}
+.day{position:relative;height:44px;border:0;background:none;font-size:14px;padding:0}
+.day:disabled{color:#c9bfbf;cursor:default}
+.day.bk{color:#b8a9a9;text-decoration:line-through}
+.day.in{background:var(--rose)}
+.day.in.first{border-radius:999px 0 0 999px}.day.in.last{border-radius:0 999px 999px 0}.day.in.first.last{border-radius:999px}
+.day.in.clash{background:#f3d6d6;color:#7a3030}
+.day.ev span{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--ink);color:#fff;text-decoration:none}
+.day:not(:disabled):hover span{outline:1px solid var(--ink);outline-offset:-1px;border-radius:50%}
+.day span{display:inline-grid;place-items:center;width:36px;height:36px}
+.key{display:flex;flex-wrap:wrap;gap:16px;font-size:12px;color:var(--mute);margin-top:10px;padding-inline:4px}
+.key i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.status{margin-top:14px;padding:14px 16px;border-radius:14px;font-size:15px}
+.status.ok{background:#eef5f0;color:#1f4a2e}
+.status.no{background:#fbecec;color:#7a3030}
+.status b{font-weight:600}
+.alts{display:flex;gap:10px;overflow-x:auto;margin-top:12px;padding-bottom:4px}
+.alts a{flex:none;width:96px;text-decoration:none;font-size:12px;line-height:1.3;text-align:center}
+.alts span{display:grid;place-items:end center;height:120px;border-radius:12px;background:var(--bg2);margin-bottom:6px;padding-top:8px;overflow:hidden}
+.alts img{height:112px;width:auto}
+
+/* actions */
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:28px}
+.acts .btn{padding:0 12px}
+.fine{margin-top:16px}
+.dock{display:none}
+@media(max-width:860px){
+ .acts{display:none}
+ .dock{display:flex;position:fixed;z-index:25;left:0;right:0;bottom:0;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-top:1px solid var(--line)}
+ .dock b{font:400 26px/1 var(--serif)}
+ .dock small{display:block;font-size:12px;color:var(--mute)}
+ body{padding-bottom:80px}
+ .info{padding-top:24px}
+}
+
+/* more gowns */
+.more{background:var(--tint)}
+.more .wrap{padding-block:clamp(36px,5vw,72px)}
+.more h2{font-size:clamp(30px,3.4vw,44px);font-weight:300}
+.row{display:flex;gap:16px;overflow-x:auto;margin-top:24px;padding-bottom:8px;scroll-snap-type:x mandatory}
+.card{flex:none;width:clamp(170px,19vw,220px);text-decoration:none;scroll-snap-align:start}
+.card span{display:block;aspect-ratio:3/4;border-radius:18px;background:var(--bg2);overflow:hidden;padding:14px 8px 0}
+.card img{display:block;width:100%;height:100%;object-fit:contain;object-position:50% 100%;transition:transform .4s;transform-origin:50% 100%}
+.card:hover img{transform:scale(1.04)}
+.card b{display:block;font:400 22px/1.2 var(--serif);margin-top:10px}
+.card small{color:var(--mute);font-size:13px}
+
+footer{background:#0b0b0b;color:#cfc3c3;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px;padding-block:32px}
+footer img{height:30px;width:auto}
+.missing{padding:80px 0;text-align:center}
+.missing h1{font-size:48px;font-weight:300;margin-bottom:16px}
+</style>
+</head>
+<body>
+<div class="bar">Free try-on at our Malaga studio. Hire for 4 or 8 days, book up to 12 months ahead.</div>
+<nav><div class="wrap">
+ <div class="l"><a href="index.html#runway">Gowns</a><a href="index.html#finder">Find by date</a><a href="index.html#how">How hire works</a></div>
+ <a class="logo" href="index.html" aria-label="Poison Ivy Dress Hire, home"><img src="img/logo-e1-ink.svg" alt="Poison Ivy Dress Hire"></a>
+ <div class="r"><a class="btn" id="navbook" href="index.html#fitting">Book a fitting</a></div>
+</div></nav>
+
+<main id="main"></main>
+
+<footer><div class="wrap">
+ <img src="img/logo-compact-blush.svg" alt="Poison Ivy">
+ <div>Malaga, Perth · Instagram @poisonivydresshire</div>
+ <div class="note" style="color:#8f8585">Website prototype by Cy for Poison Ivy Dress Hire. Gown photos from poisonivydresshire.com.au.</div>
+</div></footer>
+
+<script src="gowns.js"></script>
+<script>
+{
+const {G,esc,iso,fromIso,addDays,nice,booked,defaultDate,params,validDate}=PI;
+const $=s=>document.querySelector(s), main=$("#main");
+const gi=G.findIndex(g=>String(g.id)===params.get("id"));
+if(gi<0){
+ main.innerHTML=`<div class="wrap missing"><h1>We couldn't find that gown</h1><a class="btn" href="index.html#runway">See the runway</a></div>`;
+}else{
+const g=G[gi], prev=G[(gi-1+G.length)%G.length], next=G[(gi+1)%G.length];
+const today=iso(new Date()), maxDay=iso(new Date(new Date().setFullYear(new Date().getFullYear()+1)));
+const S={date:validDate(params.get("date"))?params.get("date"):defaultDate(), size:g.sizes.includes(params.get("size"))?params.get("size"):"", len:4, view:"cut", feat:-1};
+let month=S.date.slice(0,7);
+document.title=`${g.name} · Poison Ivy Dress Hire`;
+document.documentElement.style.setProperty("--stage",g.hex);
+document.documentElement.style.setProperty("--wordc",g.wc);
+document.documentElement.style.setProperty("--bg2",g.wc);
+
+// a 4-day hire covers the day before the event to two days after; 8 days, three before to four after (sample rule)
+const block=()=>{const b=S.len===4?-1:-3,n=S.len;return Array.from({length:n},(_,k)=>addDays(S.date,b+k))};
+const blockFree=(id,d)=>{const keep=S.date;S.date=d;const ok=block().every(x=>!booked(id,x));S.date=keep;return ok};
+const link=x=>`gown.html?id=${x.id}&date=${S.date}${S.size?"&size="+encodeURIComponent(S.size):""}#gown-${x.id}`;
+const bookUrl=()=>`index.html?gown=${g.id}&date=${S.date}#fitting`;
+const views=[["cut","Runway view",g.cut],["photo","Studio photo",g.studio]].concat(g.back?[["back","Back",g.back]]:[]);
+
+main.innerHTML=`<div class="wrap">
+ <div class="crumbs"><a href="index.html?date=${S.date}#runway">‹&nbsp; All gowns</a><div class="pn"><a href="${link(prev)}" aria-label="Previous gown: ${esc(prev.name)}">‹</a><span>${gi+1} of ${G.length}</span><a href="${link(next)}" aria-label="Next gown: ${esc(next.name)}">›</a></div></div>
+ <div class="gown">
+  <div class="stage">
+   <div class="word" aria-hidden="true">${esc(g.col)}</div><div class="floor"></div>
+   <div class="fig cut" id="fig"><img id="pic" src="${g.cut}" alt="${esc(g.name)} in ${esc(g.col.toLowerCase())}, full length">${g.feat.map((f,k)=>`<button class="hs${f[0]>58?" left":""}" type="button" data-k="${k}" style="left:${f[0]}%;top:${f[1]}%" aria-label="${k+1}: ${esc(f[2])}">${k+1}<span>${esc(f[2])}</span></button>`).join("")}</div>
+   <div class="views" role="group" aria-label="Photo">${views.map(v=>`<button type="button" data-v="${v[0]}" aria-pressed="${v[0]===S.view}">${v[1]}</button>`).join("")}</div>
+  </div>
+  <div class="info">
+   <h1>${esc(g.name)}</h1>
+   <div class="by">${esc(g.col)} · ${g.occ.map(esc).join(", ")}</div>
+   <div class="from"><span>Hire from</span><b>$${g.price}</b></div>
+   <div class="sec"><h2>In this gown</h2><ul class="feat" id="feat">${g.feat.map((f,k)=>`<li><button type="button" data-k="${k}" aria-pressed="false"><b>${k+1}</b>${esc(f[2])}</button></li>`).join("")}</ul></div>
+   <div class="sec"><h2>Size</h2>${g.sizes.length?`<div class="chips" id="sizes">${g.sizes.map(s=>`<button class="size" type="button" data-s="${esc(s)}" aria-pressed="${s===S.size}">${esc(s)}</button>`).join("")}</div>`:`<p class="sub">Sizing on request. Try it on at your fitting.</p>`}</div>
+   <div class="sec"><h2>Your date</h2>
+    <p class="sub">Choose how long you'd like it, then tap your event date.</p>
+    <div class="chips" id="lens" style="margin-bottom:14px"><button class="len" type="button" data-n="4" aria-pressed="true">4 days</button><button class="len" type="button" data-n="8" aria-pressed="false">8 days</button></div>
+    <div class="cal"><div class="hd"><button type="button" id="mprev" aria-label="Previous month">‹</button><b id="mname" aria-live="polite"></b><button type="button" id="mnext" aria-label="Next month">›</button></div>
+     <div class="grid" id="grid"></div>
+     <div class="key"><span><i style="background:var(--ink)"></i>Your event</span><span><i style="background:var(--rose)"></i>Your hire</span><span><i style="background:#e6dddd"></i>Booked</span></div>
+    </div>
+    <div class="status" id="status" role="status"></div>
+   </div>
+   <div class="acts"><a class="btn" id="book" href="#">Book a fitting</a><a class="btn ghost" href="https://www.instagram.com/poisonivydresshire/" target="_blank" rel="noopener">Ask on Instagram</a></div>
+   <p class="note fine">Prototype: bookings shown here are sample data, and the 4 or 8 days around your event are an example. On the live site this reads Jo's real calendar, and Jo confirms pick-up and return at your fitting.</p>
+  </div>
+ </div>
+</div>
+<section class="more"><div class="wrap"><h2>More gowns to love</h2><div class="row" id="row"></div></div></section>
+<div class="dock"><div><small>Hire from</small><b>$${g.price}</b></div><a class="btn" id="dbook" href="#">Book a fitting</a></div>`;
+
+function drawCal(){
+ const [y,m]=month.split("-").map(Number), first=new Date(y,m-1,1), days=new Date(y,m,0).getDate();
+ const lead=(first.getDay()+6)%7, blk=block(), set=new Set(blk);
+ $("#mname").textContent=first.toLocaleDateString("en-AU",{month:"long",year:"numeric"});
+ $("#mprev").disabled=month<=today.slice(0,7); $("#mnext").disabled=month>=maxDay.slice(0,7);
+ let h=["M","T","W","T","F","S","S"].map(d=>`<div class="wd" aria-hidden="true">${d}</div>`).join("")+"<div></div>".repeat(lead);
+ for(let d=1;d<=days;d++){
+  const s=iso(new Date(y,m-1,d)), bk=booked(g.id,s), off=s<today||s>maxDay, inb=set.has(s);
+  const cls=["day",bk?"bk":"",inb?"in":"",inb&&bk?"clash":"",s===blk[0]?"first":"",s===blk[blk.length-1]?"last":"",s===S.date?"ev":""].join(" ");
+  h+=`<button type="button" class="${cls}" data-d="${s}" ${off?"disabled":""} aria-pressed="${s===S.date}" aria-label="${nice(s)}${bk?", booked":""}"><span>${d}</span></button>`;
+ }
+ $("#grid").innerHTML=h;
+}
+function drawStatus(){
+ const blk=block(), ok=blk.every(x=>!booked(g.id,x)), st=$("#status");
+ const span=`${nice(blk[0])} to ${nice(blk[blk.length-1])}`;
+ if(ok){st.className="status ok";st.innerHTML=`<b>Free for your ${S.len}-day hire</b>, ${esc(span)}. Book a fitting to try it on and hold your date.`}
+ else{
+  const alts=G.filter(x=>x.id!==g.id&&blockFree(x.id,S.date)&&(!S.size||!x.sizes.length||x.sizes.includes(S.size)));
+  st.className="status no";
+  st.innerHTML=`<b>Already booked around ${esc(nice(S.date))}.</b> Try another date${alts.length?", or one of these, free for your night:":"."}`+(alts.length?`<div class="alts">${alts.map(x=>`<a href="${link(x)}" style="--bg2:${x.wc}"><span><img src="${x.cut}" alt=""></span>${esc(x.name)}</a>`).join("")}</div>`:"");
+ }
+ const u=bookUrl(); $("#book").href=u; $("#dbook").href=u; $("#navbook").href=u;
+}
+function drawRow(){
+ $("#row").innerHTML=G.filter(x=>x.id!==g.id).map(x=>`<a class="card" href="${link(x)}" style="--bg2:${x.wc}"><span><img src="${x.cut}" alt="" loading="lazy"></span><b>${esc(x.name)}</b><small>${esc(x.col)} · from $${x.price}</small></a>`).join("");
+}
+function draw(){drawCal();drawStatus();drawRow();try{history.replaceState(null,"",link(g))}catch(e){}}
+function setFeat(k){
+ S.feat=S.feat===k?-1:k;
+ if(S.feat>=0&&S.view!=="cut")setView("cut");
+ document.querySelectorAll(".hs").forEach(h=>h.classList.toggle("on",+h.dataset.k===S.feat));
+ document.querySelectorAll("#feat button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.k===S.feat));
+}
+function setView(v){
+ if(v===S.view)return; S.view=v;
+ const fig=$("#fig"), src=views.find(x=>x[0]===v)[2], still=matchMedia("(prefers-reduced-motion:reduce)").matches;
+ document.querySelectorAll(".views button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===v));
+ const swap=()=>{$("#pic").src=src;fig.className="fig "+(v==="cut"?"cut":"photo");$(".stage").classList.toggle("photo",v!=="cut")};
+ if(still){swap();return}
+ fig.classList.add("turn"); setTimeout(()=>{swap();requestAnimationFrame(()=>fig.classList.remove("turn"))},280);
+}
+main.addEventListener("click",e=>{
+ const t=e.target.closest("button"); if(!t)return;
+ if(t.classList.contains("hs")||t.closest("#feat"))setFeat(+t.dataset.k);
+ else if(t.dataset.v)setView(t.dataset.v);
+ else if(t.dataset.s){S.size=S.size===t.dataset.s?"":t.dataset.s;document.querySelectorAll(".size").forEach(b=>b.setAttribute("aria-pressed",b.dataset.s===S.size));draw()}
+ else if(t.dataset.n){S.len=+t.dataset.n;document.querySelectorAll(".len").forEach(b=>b.setAttribute("aria-pressed",b===t));draw()}
+ else if(t.dataset.d){S.date=t.dataset.d;draw();$(`.day[data-d="${S.date}"]`)?.focus()}
+ else if(t.id==="mprev"||t.id==="mnext"){const [y,m]=month.split("-").map(Number);month=iso(new Date(y,m-1+(t.id==="mnext"?1:-1),1)).slice(0,7);drawCal()}
+});
+addEventListener("keydown",e=>{
+ if(e.target.closest(".cal")||e.target.matches("input,select"))return;
+ if(e.key==="ArrowRight")location.href=link(next);
+ else if(e.key==="ArrowLeft")location.href=link(prev);
+});
+// preload the studio photo so the flip is instant
+new Image().src=g.studio;
+draw();
+}
+}
+</script>
+</body>
+</html>
