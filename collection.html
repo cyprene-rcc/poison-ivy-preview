@@ -63,7 +63,7 @@ footer .note{color:#a89c9c}
 .top h1 em{color:var(--deep)}
 .top p{color:var(--mute);max-width:60ch}
 .fbar{position:sticky;top:76px;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-block:1px solid var(--line)}
-.fbar .wrap{display:flex;align-items:center;gap:10px;min-height:68px;overflow-x:auto;scrollbar-width:none}
+.fbar .wrap{display:flex;align-items:center;gap:8px;min-height:68px;overflow-x:auto;scrollbar-width:none}
 .fbar .wrap::-webkit-scrollbar{display:none}
 .ft{display:flex;gap:6px;flex:none}
 .chip{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:#fff;display:inline-flex;align-items:center;gap:8px;white-space:nowrap;font-size:14px;transition:background .25s,border-color .25s,color .25s}
@@ -77,10 +77,22 @@ footer .note{color:#a89c9c}
 .sel label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .sel.on select,.sel.on input{border-color:var(--ink);background:var(--tint)}
 .vr{width:1px;height:28px;background:var(--line);flex:none}
-.sw{display:flex;gap:4px;flex:none}
-.sw button{width:44px;height:44px;border-radius:50%;border:0;background:none;display:grid;place-items:center;padding:0}
+#fds{width:158px;text-overflow:ellipsis}
+@media(min-width:861px){.fbar .chip{padding:0 14px}.fbar .sel select{padding-right:30px}.sel:after{right:14px}}
+.cbtn .dots{display:inline-flex}
+.cbtn .dots i{width:14px;height:14px;border-radius:50%;background:var(--c);box-shadow:0 0 0 2px #fff,inset 0 0 0 1px rgba(0,0,0,.15);margin-left:-4px}
+.cbtn .dots i:first-child{margin-left:2px}
+.cbtn:after{content:"";width:6px;height:6px;border-right:1px solid;border-bottom:1px solid;transform:translateY(-2px) rotate(45deg);margin-left:4px;transition:transform .25s}
+.cbtn[aria-expanded=true]:after{transform:translateY(1px) rotate(-135deg)}
+.cbtn.on{border-color:var(--ink);background:var(--tint)}
+.sw{position:absolute;top:calc(100% + 8px);z-index:2;display:grid;grid-template-columns:repeat(4,96px);gap:4px;padding:14px;background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:0 18px 40px rgba(60,30,30,.12)}
+.sw[hidden]{display:none}
+.sw button{min-height:44px;border-radius:12px;border:0;background:none;display:grid;justify-items:center;gap:6px;padding:8px 2px;font-size:12px;line-height:1.2;color:var(--ink);text-align:center}
+.sw button:hover{background:var(--tint)}
 .sw button i{width:26px;height:26px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px rgba(0,0,0,.12);transition:transform .25s}
 .sw button[aria-pressed=true] i{box-shadow:0 0 0 2px #fff,0 0 0 3px var(--ink);transform:scale(.9)}
+.sw button[aria-pressed=true]{font-weight:600}
+@media(max-width:600px){.sw{left:16px!important;right:16px;grid-template-columns:repeat(4,1fr)}}
 .sw button:hover i{transform:scale(1.1)}
 .clr{flex:none;font-size:14px;min-height:44px;padding:0 8px;background:none;border:0;text-decoration:underline;text-underline-offset:4px}
 .meta{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:18px 0;font-size:14px;color:var(--mute)}
@@ -135,19 +147,19 @@ footer .note{color:#a89c9c}
 
 
 <main id="main">
-<div class="wrap top"><h1>All <em>gowns</em></h1><p>Every gown on Jo's rails, with the filters you'd want: type, size, colour, price and your event date.</p></div>
-<div class="fbar"><div class="wrap" role="group" aria-label="Filters">
+<div class="wrap top"><h1>All <em>gowns</em></h1><p>Every gown on Jo's rails, with the filters you'd want: type, size, colour, price, designer and your event date.</p></div>
+<div class="fbar"><div class="wrap" id="fbarw" role="group" aria-label="Filters">
  <div class="ft" id="ft"></div><span class="vr"></span>
  <div class="sel" id="ssz"><label for="fsz">Size</label><select id="fsz"></select></div>
  <div class="sel" id="spr"><label for="fpr">Price</label><select id="fpr"><option value="">Any price</option><option value="0-150">Under $150</option><option value="150-300">$150 to $300</option><option value="300-9999">$300 and up</option></select></div>
- <div class="sel dt" id="sdt"><label for="fdt">Event date</label><input type="date" id="fdt"></div><span class="vr"></span>
- <div class="sw" id="sw" role="group" aria-label="Colour"></div>
-</div></div>
+ <div class="sel" id="sds"><label for="fds">Designer</label><select id="fds"></select></div>
+ <div class="sel dt" id="sdt"><label for="fdt">Event date</label><input type="date" id="fdt"></div><button type="button" class="chip cbtn" id="fcl" aria-expanded="false" aria-controls="sw">Colour<span class="dots" id="cdots"></span></button>
+</div><div class="sw" id="sw" role="group" aria-label="Colour" hidden></div></div>
 <div class="wrap">
  <div class="meta"><span><span id="cnt" aria-live="polite"></span> <button class="clr" type="button" id="clr" hidden>Clear filters</button></span><div class="sel" id="sso"><label for="fso">Sort</label><select id="fso"><option value="">Newest first</option><option value="lo">Price, low to high</option><option value="hi">Price, high to low</option></select></div></div>
  <div class="grid" id="grid"></div>
  <div class="more" id="more"></div>
- <p class="ffoot">Gowns and prices from poisonivydresshire.com.au. Availability on a date is sample data; the live site would read Jo's booking calendar.</p>
+ <p class="ffoot">Gowns and prices from poisonivydresshire.com.au. Availability on a date is sample data; the live site would read Jo's booking calendar. The designer filter only knows gowns whose listing names the designer.</p>
 </div>
 </main>
 <dialog class="ql" id="ql" aria-labelledby="qlh"><div class="im"><img id="qli" alt=""></div><div class="bd" id="qlb"></div><button class="x" type="button" id="qlx" aria-label="Close">×</button></dialog>
@@ -178,14 +190,24 @@ const NUM=["2","4","6","8","10","12","14","16","18"],LET=["XXS","XS","S","M","L"
 const sizes=new Set(C.flatMap(g=>g.s));
 $("fsz").innerHTML=`<option value="">Any size</option><optgroup label="Australian sizes">${NUM.filter(s=>sizes.has(s)).map(s=>`<option>${s}</option>`).join("")}</optgroup><optgroup label="Letter sizes">${LET.filter(s=>sizes.has(s)).map(s=>`<option>${s}</option>`).join("")}</optgroup>`;
 const P=new URLSearchParams(location.search);
-const F={t:P.get("type")||"",s:P.get("size")||"",p:P.get("price")||"",d:validDate(P.get("date"))?P.get("date"):"",c:P.get("colour")?P.get("colour").split("|"):[],o:P.get("sort")||""};
+const F={t:P.get("type")||"",s:P.get("size")||"",p:P.get("price")||"",d:validDate(P.get("date"))?P.get("date"):"",c:P.get("colour")?P.get("colour").split("|"):[],o:P.get("sort")||"",z:P.get("designer")||""};
+// designers: only gowns whose listing names a designer can be matched (see catalogue.js)
+const DZ={};C.forEach(g=>g.d&&(DZ[g.d]=(DZ[g.d]||0)+1));
+const tagged=Object.values(DZ).reduce((a,b)=>a+b,0);if(!DZ[F.z])F.z="";
+$("fds").innerHTML=`<option value="">Any designer</option><optgroup label="Named on ${tagged} gowns">${Object.keys(DZ).sort((a,b)=>a.localeCompare(b)).map(d=>`<option value="${esc(d)}">${esc(d)} (${DZ[d]})</option>`).join("")}</optgroup>`;
 $("fdt").min=iso(new Date());
 $("ft").innerHTML=TYPES.map(([v,l])=>`<button type="button" class="chip" data-t="${v}">${l}</button>`).join("");
-$("sw").innerHTML=COLS.map(([n,h])=>`<button type="button" data-c="${esc(n)}" aria-label="${esc(n)}" title="${esc(n)}" style="--c:${h}"><i></i></button>`).join("");
+$("sw").innerHTML=COLS.map(([n,h])=>`<button type="button" data-c="${esc(n)}" style="--c:${h}"><i></i>${esc(n)}</button>`).join("");
+const CH=Object.fromEntries(COLS),SW=$("sw"),CB=$("fcl");
+let opened=0;function cpop(open){if(open)opened=Date.now();SW.hidden=!open;CB.setAttribute("aria-expanded",open);if(open){const r=CB.getBoundingClientRect(),f=SW.parentElement.getBoundingClientRect();SW.style.left=Math.max(16,Math.min(r.left-f.left,f.width-SW.offsetWidth-16))+"px"}}
+CB.onclick=()=>cpop(SW.hidden);
+document.addEventListener("click",e=>{if(!SW.hidden&&!e.target.closest("#sw,#fcl"))cpop(false)});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!SW.hidden){cpop(false);CB.focus()}});
+$("fbarw").addEventListener("scroll",()=>{if(!SW.hidden&&Date.now()-opened>400)cpop(false)},{passive:true});
 let shown=36;
 const price=g=>g.p?`$${g.p}`:"On request";
 function list(){
- let r=C.filter(g=>(!F.t||g.c===F.t)&&(!F.s||g.s.includes(F.s))&&(!F.c.length||F.c.includes(g.col)));
+ let r=C.filter(g=>(!F.t||g.c===F.t)&&(!F.s||g.s.includes(F.s))&&(!F.c.length||F.c.includes(g.col))&&(!F.z||g.d===F.z));
  if(F.p){const[a,b]=F.p.split("-").map(Number);r=r.filter(g=>g.p&&g.p>=a&&g.p<b)}
  if(F.o==="lo")r=[...r].sort((a,b)=>(a.p||1e9)-(b.p||1e9));if(F.o==="hi")r=[...r].sort((a,b)=>(b.p||-1)-(a.p||-1));
  if(F.d)r=[...r].sort((a,b)=>booked(a.id,F.d)-booked(b.id,F.d));
@@ -193,25 +215,25 @@ function list(){
 function sync(){
  document.querySelectorAll("#ft .chip").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===F.t));
  document.querySelectorAll("#sw button").forEach(b=>b.setAttribute("aria-pressed",F.c.includes(b.dataset.c)));
- $("fsz").value=F.s;$("fpr").value=F.p;$("fdt").value=F.d;$("fso").value=F.o;
+ $("fsz").value=F.s;$("fpr").value=F.p;$("fdt").value=F.d;$("fso").value=F.o;$("cdots").innerHTML=F.c.slice(0,3).map(c=>`<i style="--c:${CH[c]}"></i>`).join("");CB.classList.toggle("on",F.c.length>0);CB.setAttribute("aria-label",F.c.length?`Colour, ${F.c.length} chosen`:"Colour");$("fds").value=F.z;$("sds").classList.toggle("on",!!F.z);
  $("ssz").classList.toggle("on",!!F.s);$("spr").classList.toggle("on",!!F.p);$("sdt").classList.toggle("on",!!F.d);
- const any=F.t||F.s||F.p||F.d||F.c.length;$("clr").hidden=!any;
- const q=new URLSearchParams();if(F.t)q.set("type",F.t);if(F.s)q.set("size",F.s);if(F.p)q.set("price",F.p);if(F.d)q.set("date",F.d);if(F.c.length)q.set("colour",F.c.join("|"));if(F.o)q.set("sort",F.o);
+ const any=F.t||F.s||F.p||F.d||F.z||F.c.length;$("clr").hidden=!any;
+ const q=new URLSearchParams();if(F.t)q.set("type",F.t);if(F.s)q.set("size",F.s);if(F.p)q.set("price",F.p);if(F.d)q.set("date",F.d);if(F.c.length)q.set("colour",F.c.join("|"));if(F.o)q.set("sort",F.o);if(F.z)q.set("designer",F.z);
  history.replaceState(null,"",location.pathname+(q.toString()?"?"+q:""))}
 function card(g){const b=F.d&&booked(g.id,F.d);
  return `<div class="cw"><button type="button" class="card${b?" bk":""}" data-id="${g.id}"><span class="ph"><img src="img/c/${g.id}.webp" alt="" loading="lazy" decoding="async" width="360" height="${g.h}" onload="this.classList.add('ok')">${F.d?`<span class="st${b?" no":""}">${b?"Booked":"Free"} ${esc(nice(F.d).replace(/^\w+, /,""))}</span>`:""}</span><span class="nm">${esc(g.n)}</span><span class="sub"><span>${g.s.length?esc(g.s.slice(0,4).join(", "))+(g.s.length>4?" +":""):"Sizes on request"}</span><b>${price(g)}</b></span></button><button type="button" class="sv pill" data-save="c${g.id}" aria-pressed="false" aria-label="Save ${esc(g.n)} to your shortlist"><span>Save</span></button></div>`}
 function draw(reset){
  if(reset)shown=36;sync();const r=list(),free=F.d?r.filter(g=>!booked(g.id,F.d)).length:0;
- $("cnt").innerHTML=r.length?`<b>${r.length}</b> ${r.length===1?"gown":"gowns"}${F.d?`, <b>${free}</b> free on ${esc(nice(F.d))} (sample)`:""}`:"";
+ $("cnt").innerHTML=r.length?`<b>${r.length}</b> ${r.length===1?"gown":"gowns"}${F.z?` by ${esc(F.z)}`:""}${F.d?`, <b>${free}</b> free on ${esc(nice(F.d))} (sample)`:""}`:"";
  if(!r.length){$("grid").innerHTML="";$("more").innerHTML=`<div class="empty"><h2>Nothing matches yet</h2><p>Try another size or colour, or <button type="button" class="clr" data-clear>clear the filters</button>.</p></div>`;return}
  $("grid").innerHTML=r.slice(0,shown).map(card).join("");window.SL&&SL.paint();
  $("more").innerHTML=r.length>shown?`<span>Showing ${shown} of ${r.length}</span><button class="btn ghost" type="button" id="mor">Show more gowns</button>`:(r.length>12?`<span>That's all ${r.length}</span>`:"");
 }
 $("ft").onclick=e=>{const b=e.target.closest("[data-t]");if(b){F.t=b.dataset.t;draw(1)}};
 $("sw").onclick=e=>{const b=e.target.closest("[data-c]");if(!b)return;const c=b.dataset.c;F.c=F.c.includes(c)?F.c.filter(x=>x!==c):[...F.c,c];draw(1)};
-$("fsz").onchange=e=>{F.s=e.target.value;draw(1)};$("fpr").onchange=e=>{F.p=e.target.value;draw(1)};$("fso").onchange=e=>{F.o=e.target.value;draw(1)};
+$("fsz").onchange=e=>{F.s=e.target.value;draw(1)};$("fpr").onchange=e=>{F.p=e.target.value;draw(1)};$("fds").onchange=e=>{F.z=e.target.value;draw(1)};$("fso").onchange=e=>{F.o=e.target.value;draw(1)};
 $("fdt").onchange=e=>{F.d=validDate(e.target.value)?e.target.value:"";draw(1)};
-const clear=()=>{Object.assign(F,{t:"",s:"",p:"",d:"",c:[]});draw(1)};
+const clear=()=>{Object.assign(F,{t:"",s:"",p:"",d:"",z:"",c:[]});draw(1)};
 $("clr").onclick=clear;
 $("more").onclick=e=>{if(e.target.closest("#mor")){shown+=36;draw()}if(e.target.closest("[data-clear]"))clear()};
 const Q=$("ql");
