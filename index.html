@@ -317,15 +317,17 @@ nav .r .tl:hover{background-size:100% 1px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .fall{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-top:clamp(56px,6vw,80px);position:relative;z-index:1}
 #finder .fall .note{margin:0}
-#insta{padding-block:clamp(60px,7vw,110px) clamp(50px,6vw,90px)}
-.ighd{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(24px,3vw,40px)}
-.ighd p{color:var(--mute);margin-top:10px}.ighd p a{color:var(--ink)}
-.igg{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(6px,.8vw,12px)}
-.igt{display:block;aspect-ratio:1;overflow:hidden;border-radius:12px;background:var(--blush)}
-.igt img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s var(--ease),filter .5s}
-.igt:hover img{transform:scale(1.06);filter:saturate(1.08)}
-#insta .note{margin-top:16px}
-@media(max-width:760px){.igg{grid-template-columns:repeat(3,minmax(0,1fr))}}
+#insta{background:var(--ink);color:#f4ece9;padding-block:clamp(70px,8vw,120px) clamp(50px,6vw,90px);overflow:hidden;text-align:center}
+#insta h2 em{color:var(--rose)}
+#insta .sub{color:#c9bcb9;margin-top:12px}
+#insta .sub a{color:#fff}
+.fan{position:relative;height:clamp(230px,24vw,340px);margin:clamp(28px,3vw,44px) auto clamp(120px,11vw,170px);max-width:1300px}
+.fan a{position:absolute;left:50%;bottom:0;width:clamp(170px,18vw,260px);transform-origin:50% 380%;transform:translateX(-50%) rotate(calc(var(--i)*9deg)) translateY(calc(var(--a)*14px));border-radius:14px;overflow:hidden;box-shadow:0 24px 50px rgba(0,0,0,.45);border:6px solid #fff;transition:transform .7s var(--ease);z-index:calc(10 - var(--a))}
+.fan a img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+.fan a:hover,.fan a:focus-visible{transform:translateX(-50%) rotate(calc(var(--i)*9deg)) translateY(calc(var(--a)*14px - 34px));z-index:20}
+#insta .btn{background:#fff;color:var(--ink)}
+#insta .note{color:#a89c9c;margin-top:16px}
+@media(max-width:760px){.fan{height:180px;margin-bottom:70px}.fan a{width:122px;border-width:4px;transform:translateX(-50%) rotate(calc(var(--i)*6deg)) translateY(calc(var(--a)*8px))}.fan a:hover,.fan a:focus-visible{transform:translateX(-50%) rotate(calc(var(--i)*6deg)) translateY(calc(var(--a)*8px - 20px))}.fan a:nth-child(1),.fan a:nth-child(7){display:none}}
 /* faqs */
 #faqs{padding-block:clamp(70px,8vw,120px) clamp(60px,6vw,90px)}
 #faqs .head{display:grid;gap:14px;margin-bottom:clamp(36px,4vw,56px)}
@@ -530,12 +532,10 @@ footer .fine{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
  </div>
 </div></section>
 
-<section id="insta" class="sec" aria-labelledby="igh"><div class="wrap">
- <div class="ighd"><div><h2 class="rv" id="igh"><span class="ln"><span>On the <em>night</em></span></span></h2><p class="rv">Real nights in Poison Ivy gowns, from <a href="https://www.instagram.com/poisonivydresshire/" target="_blank" rel="noopener">@poisonivydresshire</a>.</p></div><a class="btn rv" href="https://www.instagram.com/poisonivydresshire/" target="_blank" rel="noopener"><span>Follow on Instagram</span></a></div>
- <div class="igg rv"><a class="igt" href="https://www.instagram.com/poisonivydresshire/" target="_blank" rel="noopener" aria-label="Poison Ivy on Instagram"><img src="img/ig/3014.webp" alt="A customer on her night in a Poison Ivy gown" width="360" height="360" loading="lazy"></a><a class="igt" href="https://www.instagram.com/poisonivydresshire/" target="_blank" rel="noopener" aria-label="Poison Ivy on Instagram"><img src="img/ig/2870.webp" alt="A customer on her night in a Poison Ivy gown" width="360" height="360" loading="lazy"></a><a class="igt" href="https://www.instagram.com/poisonivydresshire/" target="_blank" rel="noopener" aria-label="Poison Ivy on Instagram"><img src="img/ig/2825.webp" alt="A customer on her night in a Poison Ivy gown" width="360" height="360" loading="lazy"></a><a class="igt" href="https://www.instagram.com/poisonivydresshire/" target="_blank" rel="noopener" aria-label="Poison Ivy on Instagram"><img src="img/ig/2840.webp" alt="A customer on her night in a Poison Ivy gown" width="360" height="360" loading="lazy"></a><a class="igt" href="https://www.instagram.com/poisonivydresshire/" target="_blank" rel="noopener" aria-label="Poison Ivy on Instagram"><img src="img/ig/9425.webp" alt="A customer on her night in a Poison Ivy gown" width="360" height="360" loading="lazy"></a><a class="igt" href="https://www.instagram.com/poisonivydresshire/" target="_blank" rel="noopener" aria-label="Poison Ivy on Instagram"><img src="img/ig/3017.webp" alt="A customer on her night in a Poison Ivy gown" width="360" height="360" loading="lazy"></a></div>
- <p class="note">Example tiles from photos on Jo's gown listings. On the live site this grid shows her latest Instagram posts automatically.</p>
+<section id="insta" aria-labelledby="igh"><div class="wrap">
+ <h2 class="rv" id="igh"><span class="ln"><span>On the <em>night</em></span></span></h2><p class="sub rv">Real Perth nights in Poison Ivy gowns, from <a href="https://www.instagram.com/poisonivydresshire/" target="_blank" rel="noopener">@poisonivydresshire</a>.</p>
+ <div class="fan"><a href="https://www.instagram.com/poisonivydresshire/" target="_blank" rel="noopener" style="--i:-3;--a:3"><img src="img/ig2/077.webp" alt="A customer in a royal blue gown on a river lookout" width="720" height="900" loading="lazy" decoding="async"></a><a href="https://www.instagram.com/poisonivydresshire/" target="_blank" rel="noopener" style="--i:-2;--a:2"><img src="img/ig2/104.webp" alt="A customer in a lemon gown on a jetty" width="720" height="900" loading="lazy" decoding="async"></a><a href="https://www.instagram.com/poisonivydresshire/" target="_blank" rel="noopener" style="--i:-1;--a:1"><img src="img/ig2/129.webp" alt="A customer in navy lace beside a vintage car" width="720" height="900" loading="lazy" decoding="async"></a><a href="https://www.instagram.com/poisonivydresshire/" target="_blank" rel="noopener" style="--i:0;--a:0"><img src="img/ig2/061.webp" alt="A customer in a white gown with the Perth city lights behind her" width="720" height="900" loading="lazy" decoding="async"></a><a href="https://www.instagram.com/poisonivydresshire/" target="_blank" rel="noopener" style="--i:1;--a:1"><img src="img/ig2/033.webp" alt="A customer in a silver gown in a garden" width="720" height="900" loading="lazy" decoding="async"></a><a href="https://www.instagram.com/poisonivydresshire/" target="_blank" rel="noopener" style="--i:2;--a:2"><img src="img/ig2/058.webp" alt="A customer in a blue lace gown in a garden" width="720" height="900" loading="lazy" decoding="async"></a><a href="https://www.instagram.com/poisonivydresshire/" target="_blank" rel="noopener" style="--i:3;--a:3"><img src="img/ig2/182.webp" alt="A couple at an event, her gown in red" width="720" height="900" loading="lazy" decoding="async"></a></div><a class="btn" href="https://www.instagram.com/poisonivydresshire/" target="_blank" rel="noopener"><span>Follow on Instagram</span></a><p class="note">Example photos from Jo's gown listings. On the live site these would be her latest Instagram posts, pulled in automatically.</p>
 </div></section>
-
 <section id="designers" aria-labelledby="desh"><div class="wrap"><h2 class="rv" id="desh">The <em>designers</em></h2><p class="rv">Labels you'll find on the rails. <a class="dzl" href="collection.html">Filter all gowns by designer</a></p></div>
 <p class="sr">Abbys by Abby, AJE, Alamour the Label, Albina Dyla, Alice McCall, Amelia Couture, Amy Taylor, Andrea and Leo, Babyboo, Bariano, Bec and Bridge, Bronx and Banco, Calia, Cinderella Divine, Effie Kats, Elle Zeitounie, Fait Par Foutch, Fenity, Gemeli, Herve Leger, HNTR the Label, House of CB, Ivona Skelo, Jadore, Jasz Couture, Jessica Angel, Jovani, Katie May, LA Divine, Lexi, Lia Stubla, Luxxel, Manning Cartell, Melani The Label, Mia Bella, Mia Bella Couture, Miss Circle, Nadine Merabi, Natalie Rolt, Nicholas The Label, Nicola Finetti, Nicoletta, Nookie, One Mile, Portia and Scarlet, Rat and Boa, Rene Atelier, Rene The Label, Retrofete, Scala, Sheike, Sherri Hill, Shona Joy, Sonya Moda, Steph Audino, Studio Minc, Tania Olsen, Tina Holly, V Chapman, Winona, Zachary The Label, Zaure, Aym, By Johnny, Dress me by Zee, Galanni, Hebeos, Maya Bayo, Meshki, Sir The Label.</p>
 <div class="marq" aria-hidden="true"><div id="mq"></div></div></section>
