@@ -101,6 +101,8 @@ nav .r .btn{min-height:42px;padding:0 20px;font-size:14px}
 .from{display:flex;align-items:baseline;gap:10px;margin-top:18px}
 .from b{font:400 40px/1 var(--serif)}
 .from span{font-size:14px;color:var(--mute)}
+.from .sv{margin-left:auto;align-self:center}
+.from .sv span{color:inherit}
 .sec{border-top:1px solid var(--line);margin-top:28px;padding-top:22px}
 .sec h2{font-size:28px;font-weight:400;margin-bottom:14px}
 .feat{list-style:none;margin:0;padding:0;display:grid;gap:8px}
@@ -196,6 +198,7 @@ footer .note{color:#a89c9c}
 </div></footer>
 
 <script src="gowns.js"></script>
+<script src="shortlist.js"></script>
 <script>
 document.addEventListener("DOMContentLoaded",()=>{const $=i=>document.getElementById(i),dd=$("dd"),db=$("ddb"),mb=$("mb"),mn=$("mnav");
  const sd=o=>{dd.classList.toggle("on",o);db.setAttribute("aria-expanded",o)};
@@ -241,7 +244,7 @@ main.innerHTML=`<div class="wrap">
   <div class="info">
    <h1>${esc(g.name)}</h1>
    <div class="by">${esc(g.col)} · ${g.occ.map(esc).join(", ")}</div>
-   <div class="from"><span>Hire from</span><b>$${g.price}</b></div>
+   <div class="from"><span>Hire from</span><b>$${g.price}</b><button class="sv" type="button" data-save="g${g.id}" aria-pressed="false" aria-label="Save ${esc(g.name)} to your shortlist"><span>Save</span></button></div>
    <div class="sec"><h2>In this gown</h2><ul class="feat" id="feat">${g.feat.map((f,k)=>`<li><button type="button" data-k="${k}" aria-pressed="false"><b>${k+1}</b>${esc(f[2])}</button></li>`).join("")}</ul></div>
    <div class="sec"><h2>Size</h2>${g.sizes.length?`<div class="chips" id="sizes">${g.sizes.map(s=>`<button class="size" type="button" data-s="${esc(s)}" aria-pressed="${s===S.size}">${esc(s)}</button>`).join("")}</div>`:`<p class="sub">Sizing on request. Try it on at your fitting.</p>`}</div>
    <div class="sec"><h2>Your date</h2>
@@ -319,7 +322,7 @@ addEventListener("keydown",e=>{
 });
 // preload the studio photo so the flip is instant
 new Image().src=g.studio;
-draw();
+draw();SL.paint();
 }
 }
 </script>
