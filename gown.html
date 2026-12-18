@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="robots" content="noindex, nofollow">
 <title>Gown · Poison Ivy Dress Hire</title>
 <meta name="claude:search" content="A gown detail page for a ball gown and semi-formal dress hire boutique. A large photo of the gown on a soft colour stage with numbered detail points, size buttons, a 4 or 8 day hire choice and a month calendar that shows when the gown is booked, with suggestions of gowns free that night. Like a fashion product page with an availability calendar.">
@@ -172,6 +173,7 @@ nav .r .btn{min-height:42px;padding:0 20px;font-size:14px}
 footer{background:#0b0b0b;color:#cfc3c3;font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px;padding-block:32px}
 footer img{height:30px;width:auto}
+footer .note{color:#a89c9c}
 .missing{padding:80px 0;text-align:center}
 .missing h1{font-size:48px;font-weight:300;margin-bottom:16px}
 </style>
@@ -179,18 +181,18 @@ footer img{height:30px;width:auto}
 <body>
 <div class="bar">Free try-on at our Malaga studio. Hire for 4 or 8 days, book up to 12 months ahead.</div>
 <nav><div class="wrap">
- <div class="l"><a href="index.html#hello">About</a><div class="dd" id="dd"><button type="button" id="ddb" aria-expanded="false" aria-controls="ddm">Hire</button><div class="ddm" id="ddm"><a href="index.html#runway">Gowns</a><a href="index.html#finder">Find by date</a><a href="index.html#how">How hire works</a></div></div><a href="index.html#designers">Designers</a></div>
+ <div class="l"><a href="index.html#about">About</a><div class="dd" id="dd"><button type="button" id="ddb" aria-expanded="false" aria-controls="ddm">Hire</button><div class="ddm" id="ddm"><a href="collection.html">All gowns</a><a href="index.html#runway">Gown runway</a><a href="index.html#finder">Find by date</a><a href="index.html#how">How hire works</a></div></div><a href="index.html#designers">Designers</a></div>
  <a class="logo" href="index.html" aria-label="Poison Ivy Dress Hire, home"><img src="img/logo-e1-ink.svg" alt="Poison Ivy Dress Hire"></a>
  <div class="r"><a class="tl" href="index.html#faqs">FAQs</a><a class="tl" href="#contact">Contact</a><a class="btn" id="navbook" href="index.html#fitting">Book a fitting</a><button class="mb" id="mb" type="button" aria-expanded="false" aria-controls="mnav">Menu</button></div>
 </div></nav>
-<div class="mnav" id="mnav" hidden><a href="index.html#hello">About</a><a href="index.html#runway">Gowns</a><a href="index.html#finder">Find by date</a><a href="index.html#how">How hire works</a><a href="index.html#designers">Designers</a><a href="index.html#faqs">FAQs</a><a href="#contact">Contact</a><a class="btn" href="index.html#fitting">Book a fitting</a></div>
+<div class="mnav" id="mnav" hidden><a href="index.html#about">About</a><a href="collection.html">All gowns</a><a href="index.html#runway">Gown runway</a><a href="index.html#finder">Find by date</a><a href="index.html#how">How hire works</a><a href="index.html#designers">Designers</a><a href="index.html#faqs">FAQs</a><a href="#contact">Contact</a><a class="btn" href="index.html#fitting">Book a fitting</a></div>
 
 <main id="main"></main>
 
 <footer id="contact"><div class="wrap">
  <img src="img/logo-compact-blush.svg" alt="Poison Ivy">
  <div>Malaga, Perth · <a href="mailto:poisonivydresshire@outlook.com.au">poisonivydresshire@outlook.com.au</a> · <a href="https://www.instagram.com/poisonivydresshire/" target="_blank" rel="noopener">Instagram @poisonivydresshire</a></div>
- <div class="note" style="color:#8f8585">Website prototype by Cy for Poison Ivy Dress Hire. Gown photos from poisonivydresshire.com.au.</div>
+ <div class="note">Website prototype by Cy for Poison Ivy Dress Hire. Gown photos from poisonivydresshire.com.au.</div>
 </div></footer>
 
 <script src="gowns.js"></script>
@@ -229,7 +231,7 @@ const bookUrl=()=>`index.html?gown=${g.id}&date=${S.date}#fitting`;
 const views=[["cut","Runway view",g.cut],["photo","Studio photo",g.studio]].concat(g.back?[["back","Back",g.back]]:[]);
 
 main.innerHTML=`<div class="wrap">
- <div class="crumbs"><a href="index.html?date=${S.date}#runway">‹&nbsp; All gowns</a><div class="pn"><a href="${link(prev)}" aria-label="Previous gown: ${esc(prev.name)}">‹</a><span>${gi+1} of ${G.length}</span><a href="${link(next)}" aria-label="Next gown: ${esc(next.name)}">›</a></div></div>
+ <div class="crumbs"><a href="collection.html?date=${S.date}">‹&nbsp; All gowns</a><div class="pn"><a href="${link(prev)}" aria-label="Previous gown: ${esc(prev.name)}">‹</a><span>${gi+1} of ${G.length}</span><a href="${link(next)}" aria-label="Next gown: ${esc(next.name)}">›</a></div></div>
  <div class="gown">
   <div class="stage">
    <div class="word" aria-hidden="true">${esc(g.col)}</div><div class="floor"></div>
