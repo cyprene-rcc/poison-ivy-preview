@@ -542,8 +542,8 @@ function panel(){
 }
 function openP(){if(R.getBoundingClientRect().top!==0)R.scrollIntoView({behavior:still?"auto":"smooth"});open=true;clearTimeout(timer);panel();B.classList.add("open");$("panel").setAttribute("aria-hidden","false");layout();setTimeout(lines,still?0:1150);setTimeout(()=>$("x").focus(),600)}
 function closeP(){open=false;B.classList.remove("open");$("panel").setAttribute("aria-hidden","true");setTimeout(()=>{$("lines").innerHTML="";$("labels").innerHTML=""},400);layout();auto();els[cur].focus({preventScroll:true})}
-track.addEventListener("click",e=>{const el=e.target.closest(".g");if(!el)return;const i=+el.dataset.i;i===cur?quick(cur):go(i)});
-$("side").addEventListener("click",e=>{if(e.target.closest("[data-view]"))quick(cur)});
+track.addEventListener("click",e=>{const el=e.target.closest(".g");if(!el)return;const i=+el.dataset.i;i===cur?(open?closeP():openP()):go(i)});
+$("side").addEventListener("click",e=>{if(e.target.closest("[data-view]"))openP()});
 $("prev").onclick=()=>go(cur-1);$("next").onclick=()=>go(cur+1);$("x").onclick=closeP;
 $("panel").addEventListener("click",e=>{const t=e.target.closest("button");if(!t)return;
  if(t.dataset.s!==undefined||t.hasAttribute("data-len"))t.parentNode.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",c===t));
