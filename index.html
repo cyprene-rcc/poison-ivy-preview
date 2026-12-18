@@ -315,17 +315,29 @@ nav .r .tl:hover{background-size:100% 1px}
 .mnav .btn{margin-top:20px;font:500 15px var(--sans);justify-content:center}
 .ph{display:inline-block;padding:0 8px;border:1px dashed var(--deep);border-radius:6px;color:var(--deep);font-size:.92em;line-height:1.5}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-#about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,7vw,120px);align-items:center}
-.ab-ph{position:relative;padding:0 14% 12% 0}
-.ab-ph img{display:block;border-radius:20px;width:100%;height:auto}
-.ab-ph .t{aspect-ratio:3/4;object-fit:cover}
-.ab-ph .n{position:absolute;right:0;bottom:0;width:44%;aspect-ratio:9/10;object-fit:cover;object-position:50% 20%;border:8px solid #fff;border-radius:18px;box-shadow:0 20px 40px rgba(60,30,30,.12)}
-.ab-tx{display:grid;gap:20px;justify-items:start}
-.ab-tx>p:not(.lede){color:var(--mute);max-width:52ch}
-.ab-pts{list-style:none;margin:8px 0 6px;padding:0;display:grid;gap:14px;max-width:52ch}
-.ab-pts li{color:var(--mute);padding-left:18px;border-left:1px solid var(--rose)}
-.ab-pts b{display:block;color:var(--ink);font:italic 400 22px/1.2 var(--serif);margin-bottom:2px}
-@media(max-width:760px){#about .wrap{grid-template-columns:1fr}}
+#about{background:var(--blush)}
+@media(min-width:1000px){#about h2 .ln{display:inline-block}}
+.ab-hd .lede{max-width:46ch}
+.ab-gal{display:grid;grid-template-columns:1fr 1fr 1.5fr 1fr 1fr;gap:clamp(12px,1.4vw,22px);align-items:start;margin-top:clamp(48px,6vw,88px)}
+.ab-gal>*{transition-delay:var(--d)}
+.ab-gal img{display:block;width:100%;height:auto;aspect-ratio:2/3;object-fit:cover;border-radius:18px;background:#f3dcd8}
+.ab-gal>img:nth-child(1){margin-top:clamp(40px,7vw,120px);object-position:42% 50%}
+.ab-gal>img:nth-child(2){margin-top:20px;object-position:50% 30%}
+.ab-gal>img:nth-child(4){margin-top:clamp(60px,9vw,150px);object-position:50% 20%}
+.ab-gal>img:nth-child(5){margin-top:clamp(20px,3vw,50px);object-position:50% 25%}
+.ab-gal .tm{margin:0}
+.ab-gal .tm img{aspect-ratio:4/5;object-position:50% 35%}
+.ab-gal figcaption{margin-top:16px;font-size:14px;line-height:1.5;color:var(--mute);max-width:34ch}
+.ab-gal figcaption b{display:block;font:italic 400 24px/1.2 var(--serif);color:var(--ink);margin-bottom:4px}
+.ab-say{margin-top:clamp(56px,7vw,110px);max-width:30em;font:300 clamp(24px,2.5vw,36px)/1.32 var(--serif);color:var(--ink)}
+.ab-say em{color:var(--deep)}
+@media(min-width:1000px){.ab-say{margin-left:34%}}
+@media(max-width:760px){
+ .ab-gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1*16px);padding:0 16px 8px;scroll-padding-inline:16px;scrollbar-width:none}
+ .ab-gal::-webkit-scrollbar{display:none}
+ .ab-gal>*{flex:0 0 62vw;scroll-snap-align:start;margin-top:0!important}
+ .ab-gal>.tm{flex-basis:74vw}
+}
 .fall{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-top:clamp(56px,6vw,80px);position:relative;z-index:1}
 #finder .fall .note{margin:0}
 #insta{padding-block:clamp(60px,7vw,110px) clamp(50px,6vw,90px)}
@@ -510,14 +522,18 @@ footer .fine{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
 </div></section>
 
 <section id="about" class="sec"><div class="wrap">
- <div class="ab-ph rv"><img class="t" src="img/about-team.webp" alt="The Poison Ivy Dress Hire team" width="768" height="1024" loading="lazy"><img class="n" src="img/about-night.webp" alt="A customer on her ball night in a Poison Ivy gown" width="560" height="623" loading="lazy"></div>
- <div class="ab-tx">
-  <h2 class="rv"><span class="ln"><span>Welcome to</span></span><span class="ln"><span><em>Poison Ivy</em></span></span></h2>
-  <p class="lede rv">A Perth collection of designer gowns, from contemporary styles to classic looks, for school balls, weddings, milestone birthdays and charity galas.</p>
-  <p class="rv">Our team will help you work out which style suits you best, so you look your absolute best on the night.</p>
-  <ul class="ab-pts rv"><li><b>Professionally cleaned</b>before every hire, so spills are our problem, not yours.</li><li><b>A designer gown</b>for your night, without buying one you'll wear once or twice.</li><li><b>Room to experiment</b>with styles and colours you might not buy outright.</li></ul>
-  <a class="btn rv" href="#fitting"><span>Book a fitting</span></a>
+ <div class="ab-hd">
+  <h2 class="rv"><span class="ln"><span>Designer gowns</span></span> <span class="ln"><span>for <em>your big night</em></span></span></h2>
+  <p class="lede rv">A Perth wardrobe of designer gowns, contemporary to classic, for school balls, weddings, milestone birthdays and charity galas.</p>
  </div>
+ <div class="ab-gal">
+  <img class="rv" style="--d:.0s" src="img/about-g1.webp" alt="A model in a teal satin gown with a thigh split" width="720" height="956" loading="lazy" decoding="async">
+  <img class="rv" style="--d:.08s" src="img/about-g2.webp" alt="A customer on her ball night in a beaded nude gown" width="720" height="801" loading="lazy" decoding="async">
+  <figure class="tm rv" style="--d:.16s"><img src="img/about-team.webp" alt="The Poison Ivy Dress Hire team" width="900" height="936" loading="lazy" decoding="async"><figcaption><b>Our team</b>We'll help you work out which style suits you, so you look your absolute best on the night.</figcaption></figure>
+  <img class="rv" style="--d:.24s" src="img/about-g3.webp" alt="A model in a full-skirted gown in iridescent plum" width="720" height="981" loading="lazy" decoding="async">
+  <img class="rv" style="--d:.32s" src="img/about-g4.webp" alt="The back of a red lace mermaid gown with a long train" width="720" height="906" loading="lazy" decoding="async">
+ </div>
+ <p class="ab-say rv">Every gown is <em>professionally cleaned</em> before it goes out. You get <em>a designer gown</em> without buying one you'd wear once or twice, and <em>room to experiment</em> with styles and colours you might not buy outright.</p>
 </div></section>
 
 <section id="fitting" class="sec"><div class="wrap">
