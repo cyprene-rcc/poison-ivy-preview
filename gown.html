@@ -31,9 +31,25 @@ nav .l{display:flex;gap:28px;font-size:14px}
 nav a{text-decoration:none}
 nav .l a:hover{text-decoration:underline;text-underline-offset:6px}
 nav .logo img{height:58px;width:auto;display:block}
-nav .r{justify-self:end}
+nav .r{justify-self:end;display:flex;align-items:center;gap:28px}
+nav .l{align-items:center}
+nav .r .tl{font-size:14px}nav .r .tl:hover{text-decoration:underline;text-underline-offset:6px}
+.dd{position:relative}
+.dd button{min-height:44px;display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--ink);background:none;border:0;cursor:pointer;font-family:inherit}
+.dd button:after{content:"";width:6px;height:6px;border-right:1px solid;border-bottom:1px solid;transform:translateY(-2px) rotate(45deg);transition:transform .3s}
+.dd.on button:after{transform:translateY(1px) rotate(225deg)}
+.ddm{position:absolute;top:100%;left:-18px;min-width:200px;display:grid;padding:10px;background:#fff;border-radius:16px;box-shadow:0 18px 40px rgba(60,30,30,.12);opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .3s,transform .3s,visibility 0s .3s}
+.dd.on .ddm{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+.ddm a{min-height:44px;display:flex;align-items:center;padding:0 12px;border-radius:10px}
+.ddm a:hover{background:var(--blush);text-decoration:none!important}
+.mb{display:none;min-height:44px;padding:0 4px;font:500 13px var(--sans);color:var(--ink);background:none;border:0;text-decoration:underline;text-underline-offset:5px;cursor:pointer}
+.mnav{position:fixed;inset:76px 0 0;z-index:29;background:#fff;padding:24px 24px 32px;display:flex;flex-direction:column;gap:2px;overflow:auto}
+.mnav[hidden]{display:none}
+.mnav .btn{color:#fff}
+.mnav a{font:300 34px/1.2 var(--serif);text-decoration:none;min-height:52px;display:flex;align-items:center;color:var(--ink)}
+.mnav .btn{margin-top:20px;font:500 15px var(--sans);justify-content:center}
 nav .r .btn{min-height:42px;padding:0 20px;font-size:14px}
-@media(max-width:860px){nav .l{display:none}nav .wrap{grid-template-columns:auto 1fr}nav .logo img{height:44px}}
+@media(max-width:860px){nav .l,nav .r .tl{display:none}nav .r{gap:14px}.mb{display:inline-flex;align-items:center}nav .wrap{grid-template-columns:auto 1fr}nav .logo img{height:44px}}
 @media(max-width:420px){nav .r .btn{padding:0 14px;font-size:13px}}
 
 /* crumbs */
@@ -163,20 +179,31 @@ footer img{height:30px;width:auto}
 <body>
 <div class="bar">Free try-on at our Malaga studio. Hire for 4 or 8 days, book up to 12 months ahead.</div>
 <nav><div class="wrap">
- <div class="l"><a href="index.html#runway">Gowns</a><a href="index.html#finder">Find by date</a><a href="index.html#how">How hire works</a></div>
+ <div class="l"><a href="index.html#hello">About</a><div class="dd" id="dd"><button type="button" id="ddb" aria-expanded="false" aria-controls="ddm">Hire</button><div class="ddm" id="ddm"><a href="index.html#runway">Gowns</a><a href="index.html#finder">Find by date</a><a href="index.html#how">How hire works</a></div></div><a href="index.html#designers">Designers</a></div>
  <a class="logo" href="index.html" aria-label="Poison Ivy Dress Hire, home"><img src="img/logo-e1-ink.svg" alt="Poison Ivy Dress Hire"></a>
- <div class="r"><a class="btn" id="navbook" href="index.html#fitting">Book a fitting</a></div>
+ <div class="r"><a class="tl" href="index.html#faqs">FAQs</a><a class="tl" href="#contact">Contact</a><a class="btn" id="navbook" href="index.html#fitting">Book a fitting</a><button class="mb" id="mb" type="button" aria-expanded="false" aria-controls="mnav">Menu</button></div>
 </div></nav>
+<div class="mnav" id="mnav" hidden><a href="index.html#hello">About</a><a href="index.html#runway">Gowns</a><a href="index.html#finder">Find by date</a><a href="index.html#how">How hire works</a><a href="index.html#designers">Designers</a><a href="index.html#faqs">FAQs</a><a href="#contact">Contact</a><a class="btn" href="index.html#fitting">Book a fitting</a></div>
 
 <main id="main"></main>
 
-<footer><div class="wrap">
+<footer id="contact"><div class="wrap">
  <img src="img/logo-compact-blush.svg" alt="Poison Ivy">
- <div>Malaga, Perth · Instagram @poisonivydresshire</div>
+ <div>Malaga, Perth · <a href="mailto:poisonivydresshire@outlook.com.au">poisonivydresshire@outlook.com.au</a> · <a href="https://www.instagram.com/poisonivydresshire/" target="_blank" rel="noopener">Instagram @poisonivydresshire</a></div>
  <div class="note" style="color:#8f8585">Website prototype by Cy for Poison Ivy Dress Hire. Gown photos from poisonivydresshire.com.au.</div>
 </div></footer>
 
 <script src="gowns.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded",()=>{const $=i=>document.getElementById(i),dd=$("dd"),db=$("ddb"),mb=$("mb"),mn=$("mnav");
+ const sd=o=>{dd.classList.toggle("on",o);db.setAttribute("aria-expanded",o)};
+ db.onclick=()=>sd(!dd.classList.contains("on"));
+ dd.addEventListener("mouseenter",()=>{if(matchMedia("(hover:hover)").matches)sd(true)});dd.addEventListener("mouseleave",()=>sd(false));
+ dd.addEventListener("focusout",e=>{if(!dd.contains(e.relatedTarget))sd(false)});
+ const sm=o=>{mn.style.top=document.querySelector("nav").getBoundingClientRect().bottom+"px";mn.hidden=!o;mb.setAttribute("aria-expanded",o);mb.textContent=o?"Close":"Menu";document.documentElement.style.overflow=o?"hidden":""};
+ mb.onclick=()=>sm(mn.hidden);mn.addEventListener("click",e=>{if(e.target.closest("a"))sm(false)});
+ addEventListener("keydown",e=>{if(e.key==="Escape"){sd(false);if(!mn.hidden){sm(false);mb.focus()}}})});
+</script>
 <script>
 {
 const {G,esc,iso,fromIso,addDays,nice,booked,defaultDate,params,validDate}=PI;

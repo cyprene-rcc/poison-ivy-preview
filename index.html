@@ -10,7 +10,7 @@
 <style>
 :root{--ease:cubic-bezier(.22,1,.36,1);--stage:#cfe2d8;--word:#ecf5f0;--ink:#141111;--mute:rgba(20,17,17,.6);--rose:#F8C9C6;--deep:#93554F;--blush:#FBF0EE;--line:rgba(20,17,17,.12);--serif:Cormorant,Georgia,serif;--sans:Figtree,system-ui,sans-serif}
 *{box-sizing:border-box;margin:0;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:80px}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
 body{font:16px/1.6 var(--sans);color:var(--ink);background:#fff;overflow-x:clip}
 body.open{overflow:hidden}
 button,input,select{font:inherit;color:inherit}
@@ -287,9 +287,47 @@ svg.lines circle{fill:#fff;stroke:var(--ink);stroke-width:1;transform-box:fill-b
 .bk address a{color:#f3ecea;text-underline-offset:4px}
 .err{color:#f3b5b5;font-size:14px;min-height:1.4em;margin-top:12px}
 
+nav .l{align-items:center}
+nav .l a,nav .r .tl,.dd button{font-size:13px;color:var(--ink)}
+nav .r{display:flex;align-items:center;gap:28px}
+nav .r .tl{text-decoration:none;display:inline-flex;align-items:center;min-height:44px;background:linear-gradient(currentColor,currentColor) 0 72%/0 1px no-repeat;transition:background-size .4s var(--ease)}
+nav .r .tl:hover{background-size:100% 1px}
+.dd{position:relative}
+.dd button{min-height:44px;display:inline-flex;align-items:center;gap:8px}
+.dd button:after{content:"";width:6px;height:6px;border-right:1px solid;border-bottom:1px solid;transform:translateY(-2px) rotate(45deg);transition:transform .3s var(--ease)}
+.dd.on button:after{transform:translateY(1px) rotate(225deg)}
+.ddm{position:absolute;top:100%;left:-18px;min-width:200px;display:grid;padding:10px;background:#fff;border-radius:16px;box-shadow:0 18px 40px rgba(60,30,30,.12);opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .3s var(--ease),transform .3s var(--ease),visibility 0s .3s}
+.dd.on .ddm{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+.ddm a{padding:0 12px;border-radius:10px;background:none!important}
+.ddm a:hover{background:var(--blush)!important}
+.mb{display:none;min-height:44px;padding:0 4px;font-size:13px;font-weight:500;color:var(--ink);text-decoration:underline;text-underline-offset:5px}
+.mnav{position:fixed;inset:0;z-index:19;background:#fff;padding:96px 24px 32px;display:flex;flex-direction:column;gap:2px;overflow:auto}
+.mnav[hidden]{display:none}
+.mnav .btn,.mnav .btn:hover{color:#fff}
+.mnav a{font:300 34px/1.2 var(--serif);text-decoration:none;min-height:52px;display:flex;align-items:center;color:var(--ink)}
+.mnav .btn{margin-top:20px;font:500 15px var(--sans);justify-content:center}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* faqs */
+#faqs{padding-block:clamp(70px,8vw,120px) clamp(60px,6vw,90px)}
+#faqs .head{display:grid;gap:14px;margin-bottom:clamp(36px,4vw,56px)}
+#faqs .head p{max-width:52ch;color:var(--mute)}
+#faqs .head a{color:var(--ink)}
+.fq{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3vw,56px)}
+.fq h3{font:italic 300 clamp(26px,2.2vw,34px)/1.1 var(--serif);color:var(--deep);padding-bottom:14px;border-bottom:1px solid var(--ink)}
+.fq details{border-bottom:1px solid var(--line)}
+.fq summary{list-style:none;cursor:pointer;min-height:56px;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 0;font-size:16px;font-weight:500}
+.fq summary::-webkit-details-marker{display:none}
+.fq summary:after{content:"";flex:none;width:12px;height:12px;background:linear-gradient(currentColor,currentColor) center/12px 1px no-repeat,linear-gradient(currentColor,currentColor) center/1px 12px no-repeat;transition:transform .35s var(--ease)}
+.fq details[open] summary:after{transform:rotate(45deg)}
+.fq details p{padding:0 0 18px;color:var(--mute);font-size:15px;line-height:1.6;max-width:60ch}
+.fq details p+p{margin-top:-8px}
+/* designers */
+#designers{background:var(--blush);padding-top:clamp(60px,7vw,100px)}
+#designers h2{margin-bottom:6px}
+#designers .wrap p{color:var(--mute)}
 /* marquee + footer */
 .marq{background:var(--blush);overflow:hidden;padding:clamp(30px,4vw,50px) 0;border-bottom:1px solid var(--line)}
-.marq div{display:flex;width:max-content;animation:mq 40s linear infinite}
+.marq div{display:flex;width:max-content;animation:mq 420s linear infinite}
 .marq span{font:300 italic clamp(60px,8vw,120px)/1 var(--serif);padding-right:.5em;white-space:nowrap}
 .marq span i{font-style:normal;color:var(--deep);padding:0 .35em}
 @keyframes mq{to{transform:translateX(-50%)}}
@@ -301,7 +339,8 @@ footer p,footer a{font-size:14px;color:var(--mute)}
 footer .fine{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:50px;font-size:12px;color:var(--mute)}
 @media(min-width:761px){.name{display:none}}
 @media(max-width:760px){
- nav{padding:14px 16px;grid-template-columns:auto 1fr}nav .l{display:none}nav img{height:42px}nav.solid img{height:36px}
+ nav{padding:14px 16px;grid-template-columns:auto 1fr}nav .l,nav .r .tl{display:none}nav .r{gap:14px}.mb{display:inline-flex;align-items:center}nav .r .btn{padding:0 16px}
+ .fq{grid-template-columns:1fr}nav img{height:42px}nav.solid img{height:36px}
  .hud{left:16px;right:16px;bottom:18px;grid-template-columns:1fr auto}.hello,.side{display:none}
  .count .bar{width:56px}
  .panel{top:auto;height:54%;width:100%;padding:28px 22px;border-radius:24px 24px 0 0;transform:translateY(100%)}
@@ -377,7 +416,8 @@ footer .fine{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
 </style>
 </head>
 <body>
-<nav id="nav"><div class="l"><a href="#runway">Gowns</a><a href="#finder">Find by date</a><a href="#how">How hire works</a></div><a href="#runway"><img src="img/logo-e1-ink.svg" alt="Poison Ivy Dress Hire"></a><div class="r"><a class="btn" href="#fitting">Book a fitting</a></div></nav>
+<nav id="nav"><div class="l"><a href="#hello">About</a><div class="dd" id="dd"><button type="button" id="ddb" aria-expanded="false" aria-controls="ddm">Hire</button><div class="ddm" id="ddm"><a href="#runway">Gowns</a><a href="#finder">Find by date</a><a href="#how">How hire works</a></div></div><a href="#designers">Designers</a></div><a href="#runway" class="lg"><img src="img/logo-e1-ink.svg" alt="Poison Ivy Dress Hire"></a><div class="r"><a class="tl" href="#faqs">FAQs</a><a class="tl" href="#contact">Contact</a><a class="btn" href="#fitting">Book a fitting</a><button class="mb" id="mb" type="button" aria-expanded="false" aria-controls="mnav">Menu</button></div></nav>
+<div class="mnav" id="mnav" hidden><a href="#hello">About</a><a href="#runway">Gowns</a><a href="#finder">Find by date</a><a href="#how">How hire works</a><a href="#designers">Designers</a><a href="#faqs">FAQs</a><a href="#contact">Contact</a><a class="btn" href="#fitting"><span>Book a fitting</span></a></div>
 
 <section id="runway" aria-label="Gown runway">
  <div class="word" aria-hidden="true"><div id="word"></div></div>
@@ -399,7 +439,7 @@ footer .fine{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
  <h2 class="rv"><span class="ln"><span>Ball gowns and</span></span><span class="ln"><span>semi-formals, <em>for hire</em></span></span><span class="ln"><span>in Perth</span></span></h2>
  <div class="stats rv">
   <div><b data-count="900">0</b><span>gowns, and counting</span></div>
-  <div><b>4-16</b><span>sizes, about</span></div>
+  <div><b>4-18</b><span>Australian sizes, by style</span></div>
   <div><b>4 or 8</b><span>day hire, longer on request</span></div>
   <div><b data-count="12">0</b><span>months ahead you can book</span></div>
  </div>
@@ -460,13 +500,24 @@ footer .fine{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
  </form>
 </div></section>
 
-<div class="marq" aria-hidden="true"><div id="mq"></div></div>
-<footer><div class="wrap">
+<section id="faqs" class="sec"><div class="wrap">
+ <div class="head"><h2 class="rv"><span class="ln"><span>Good to <em>know</em></span></span></h2><p class="rv">Jo's answers to the questions she hears most. Anything else, email <a href="mailto:poisonivydresshire@outlook.com.au">poisonivydresshire@outlook.com.au</a>.</p></div>
+ <div class="fq">
+  <div class="rv"><h3>Booking</h3><details><summary>How far ahead can I book?</summary><p>Up to 12 months before your event.</p></details><details><summary>How long can I keep it?</summary><p>Hire is for 4 days or 8 days. If you need it longer, talk to us about an extended booking.</p></details><details><summary>Can I get a dress today?</summary><p>Yes, we offer same day hire for pickup from the Malaga store.</p></details><details><summary>What sizes do you stock?</summary><p>Australian sizes 4 to 18, depending on the style. We're adding more sizes as the collection grows.</p></details><details><summary>Do you have a shop I can visit?</summary><p>Yes. Come and try gowns on at our Malaga store, by appointment.</p></details><details><summary>Do you ship Australia wide?</summary><p>Yes. We send to all major cities by Express Post next day delivery. Choose Express Post at checkout.</p></details></div>
+  <div class="rv"><h3>While it's yours</h3><details><summary>Do I need to dry clean it?</summary><p>No, dry cleaning is on us. Cleaning is included in the hire fee.</p></details><details><summary>How do I get creases out?</summary><p>Every dress is cleaned and steamed before pickup. If it creases later, please don't iron it. Use a clothes steamer on low heat, or hang it in the bathroom while you shower.</p></details><details><summary>Something happened to the dress!</summary><p>Accidents happen. If you spill food or drink, don't try to clean it yourself. Just tell us what happened and our dry cleaners will take care of it.</p><p>Severe cases may mean extra charges for cleaning, repairs or replacement.</p></details></div>
+  <div class="rv"><h3>Bringing it back</h3><details><summary>How do I return the dress?</summary><p>Perth hires: bring it back to us in Perth.</p><p>Interstate hires: put the prepaid return satchel that came with your order in any yellow Express Post box, or take it to a Post Office, on the date shown on your return card.</p></details><details><summary>What if I return it late?</summary><p>We rely on dresses coming back on time so they're ready for the next customer. A late return that wasn't discussed with us first may incur a late fee on your card.</p></details><details><summary>Need help, or just want to chat?</summary><p>Email poisonivydresshire@outlook.com.au or message us on Instagram.</p></details></div>
+ </div>
+</div></section>
+
+<section id="designers" aria-labelledby="desh"><div class="wrap"><h2 class="rv" id="desh">The <em>designers</em></h2><p class="rv">Labels you'll find on the rails.</p></div>
+<p class="sr">Abbys by Abby, AJE, Alamour the Label, Albina Dyla, Alice McCall, Amelia Couture, Amy Taylor, Andrea and Leo, Babyboo, Bariano, Bec and Bridge, Bronx and Banco, Calia, Cinderella Divine, Effie Kats, Elle Zeitounie, Fait Par Foutch, Fenity, Gemeli, Herve Leger, HNTR the Label, House of CB, Ivona Skelo, Jadore, Jasz Couture, Jessica Angel, Jovani, Katie May, LA Divine, Lexi, Lia Stubla, Luxxel, Manning Cartell, Melani The Label, Mia Bella, Mia Bella Couture, Miss Circle, Nadine Merabi, Natalie Rolt, Nicholas The Label, Nicola Finetti, Nicoletta, Nookie, One Mile, Portia and Scarlet, Rat and Boa, Rene Atelier, Rene The Label, Retrofete, Scala, Sheike, Sherri Hill, Shona Joy, Sonya Moda, Steph Audino, Studio Minc, Tania Olsen, Tina Holly, V Chapman, Winona, Zachary The Label, Zaure, Aym, By Johnny, Dress me by Zee, Galanni, Hebeos, Maya Bayo, Meshki, Sir The Label.</p>
+<div class="marq" aria-hidden="true"><div id="mq"></div></div></section>
+<footer id="contact"><div class="wrap">
  <img class="big rv" src="img/logo-e1-ink.svg" alt="Poison Ivy Dress Hire">
  <div class="cols">
   <div><h4>Visit</h4><p>Unit 2, 22 Harlond Avenue, Malaga WA 6090<br>Corner of Rowe Street, by appointment</p></div>
-  <div><h4>Hire</h4><p>Ball gowns and semi-formals<br>4 or 8 days, booked up to 12 months ahead</p></div>
-  <div><h4>Follow</h4><p><a href="https://www.instagram.com/poisonivydresshire/" target="_blank" rel="noopener">Instagram @poisonivydresshire</a></p></div>
+  <div><h4>Contact</h4><p><a href="mailto:poisonivydresshire@outlook.com.au">poisonivydresshire@outlook.com.au</a><br><a href="https://www.instagram.com/poisonivydresshire/" target="_blank" rel="noopener">Instagram @poisonivydresshire</a></p></div>
+  <div><h4>Hire</h4><p>Ball gowns and semi-formals<br>4 or 8 days, booked up to 12 months ahead<br><a href="https://poisonivydresshire.com.au/terms-conditions/" target="_blank" rel="noopener">Terms and conditions</a> · <a href="https://poisonivydresshire.com.au/refund_returns/" target="_blank" rel="noopener">Returns and exchanges</a></p></div>
  </div>
  <div class="fine"><span>Website prototype by Cy for Poison Ivy Dress Hire</span><span>Gown photos from poisonivydresshire.com.au. Model faces are AI concept edits.</span></div>
 </div></footer>
@@ -568,7 +619,17 @@ addEventListener("pointermove",e=>{
 });
 
 /* nav */
-const nav=$("nav");addEventListener("scroll",()=>nav.classList.toggle("solid",scrollY>innerHeight*.6),{passive:true});
+const nav=$("nav");
+{const dd=$("dd"),db=$("ddb"),mb=$("mb"),mn=$("mnav");
+ const sd=o=>{dd.classList.toggle("on",o);db.setAttribute("aria-expanded",o)};
+ db.onclick=()=>sd(!dd.classList.contains("on"));
+ dd.addEventListener("mouseenter",()=>{if(matchMedia("(hover:hover)").matches)sd(true)});dd.addEventListener("mouseleave",()=>sd(false));
+ dd.addEventListener("focusout",e=>{if(!dd.contains(e.relatedTarget))sd(false)});
+ $("ddm").addEventListener("click",()=>sd(false));
+ const sm=o=>{mn.hidden=!o;mb.setAttribute("aria-expanded",o);mb.textContent=o?"Close":"Menu";document.documentElement.style.overflow=o?"hidden":"";nav.classList.toggle("solid",o||scrollY>innerHeight*.6)};
+ mb.onclick=()=>sm(mn.hidden);mn.addEventListener("click",e=>{if(e.target.closest("a"))sm(false)});
+ addEventListener("keydown",e=>{if(e.key==="Escape"){sd(false);if(!mn.hidden){sm(false);mb.focus()}}});}
+addEventListener("scroll",()=>nav.classList.toggle("solid",scrollY>innerHeight*.6),{passive:true});
 
 /* ---------- statement: count up ---------- */
 function countUp(el){const to=+el.dataset.count,suf=to>=900?"+":"",t0=performance.now(),d=still?1:1600;
@@ -705,7 +766,7 @@ $("bk").addEventListener("submit",e=>{e.preventDefault();const er=$("err"),o=$("
 tryg();fimg();ticket();
 
 /* ---------- marquee ---------- */
-{const w=["Ball","Formal","Gala","Wedding guest","21st","Semi-formal"].map(x=>`${x}<i>·</i>`).join("");$("mq").innerHTML=`<span>${w}</span><span>${w}</span>`;}
+{const w=["Abbys by Abby", "AJE", "Alamour the Label", "Albina Dyla", "Alice McCall", "Amelia Couture", "Amy Taylor", "Andrea and Leo", "Babyboo", "Bariano", "Bec and Bridge", "Bronx and Banco", "Calia", "Cinderella Divine", "Effie Kats", "Elle Zeitounie", "Fait Par Foutch", "Fenity", "Gemeli", "Herve Leger", "HNTR the Label", "House of CB", "Ivona Skelo", "Jadore", "Jasz Couture", "Jessica Angel", "Jovani", "Katie May", "LA Divine", "Lexi", "Lia Stubla", "Luxxel", "Manning Cartell", "Melani The Label", "Mia Bella", "Mia Bella Couture", "Miss Circle", "Nadine Merabi", "Natalie Rolt", "Nicholas The Label", "Nicola Finetti", "Nicoletta", "Nookie", "One Mile", "Portia and Scarlet", "Rat and Boa", "Rene Atelier", "Rene The Label", "Retrofete", "Scala", "Sheike", "Sherri Hill", "Shona Joy", "Sonya Moda", "Steph Audino", "Studio Minc", "Tania Olsen", "Tina Holly", "V Chapman", "Winona", "Zachary The Label", "Zaure", "Aym", "By Johnny", "Dress me by Zee", "Galanni", "Hebeos", "Maya Bayo", "Meshki", "Sir The Label"].map(x=>`${esc(x)}<i>·</i>`).join("");$("mq").innerHTML=`<span>${w}</span><span>${w}</span>`;}
 
 /* ---------- reveals ---------- */
 const io=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;const t=en.target;t.classList.add("seen");io.unobserve(t);
