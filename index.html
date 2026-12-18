@@ -345,8 +345,16 @@ footer .fine{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
 .qvb h2{font:300 clamp(40px,4.2vw,66px)/1 var(--serif)}
 .qvb .meta{font-size:14px;color:var(--mute)}
 .qvb .row{display:flex;gap:8px;flex-wrap:wrap}
-.qvb .feat{display:grid;gap:6px;font-size:15px;padding:0;margin:0}
-.qvb .feat li{list-style:none}
+.qvl{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.qvl path{fill:none;stroke:var(--ink);stroke-width:1;stroke-dasharray:var(--len);stroke-dashoffset:var(--len);transition:stroke-dashoffset .8s var(--ease)}
+.qvl circle{fill:#fff;stroke:var(--ink);stroke-width:1;transform-box:fill-box;transform-origin:center;transform:scale(0);transition:transform .45s var(--ease)}
+.qvf{position:absolute;inset:0;margin:0;padding:0;list-style:none;pointer-events:none;z-index:1}
+.qvf li{position:absolute;transform:translateY(-50%);max-width:var(--mw);font:italic 400 clamp(16px,1.35vw,20px)/1.15 var(--serif);color:var(--ink);opacity:0;translate:0 6px;transition:opacity .5s var(--ease),translate .5s var(--ease)}
+.qvf small{display:block;font:500 10px/1 var(--sans);letter-spacing:.06em;color:var(--mute);margin-bottom:4px;font-style:normal}
+.qvs.drawn .qvl path{stroke-dashoffset:0}
+.qvs.drawn .qvl circle{transform:scale(1)}
+.qvs.drawn .qvf li{opacity:1;translate:0 0}
+.qv.sw .qvl,.qv.sw .qvf{opacity:0}
 .qvb .price{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid #eee;padding-top:20px;margin-top:auto}
 .qvb .price b{font:300 46px var(--serif)}
 .qvb .acts{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center}
@@ -360,7 +368,8 @@ footer .fine{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
  .qv{width:100vw;height:100dvh;border-radius:0;transform:translateY(40px)}
  .qv[open]{grid-template-columns:1fr;grid-template-rows:minmax(0,46%) minmax(0,1fr)}
  .qvb{padding:22px 22px 24px;gap:14px}
- .qvb .feat{display:none}
+ .qvf li{font-size:14px}
+ .qvf small{font-size:9px;margin-bottom:2px}
  .qvb h2{font-size:40px}
  .qvb .price b{font-size:38px}
 }
@@ -383,7 +392,7 @@ footer .fine{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
 <svg class="lines" id="lines" aria-hidden="true"></svg>
 <div class="labels" id="labels" aria-hidden="true"></div>
 <aside class="panel" id="panel" aria-hidden="true" aria-label="Gown details"></aside>
-<dialog class="qv" id="qv" aria-labelledby="qvh"><div class="qvs" id="qvs"><div class="qvw" id="qvw" aria-hidden="true"></div><img id="qvi" alt=""><div class="qvnav"><button type="button" id="qvp" aria-label="Previous gown">‹</button><button type="button" id="qvn" aria-label="Next gown">›</button></div></div><div class="qvb" id="qvb"></div><button class="qvx" type="button" id="qvx" aria-label="Close">×</button></dialog>
+<dialog class="qv" id="qv" aria-labelledby="qvh"><div class="qvs" id="qvs"><div class="qvw" id="qvw" aria-hidden="true"></div><img id="qvi" alt=""><svg class="qvl" id="qvl" aria-hidden="true"></svg><ul class="qvf" id="qvf" aria-label="Details"></ul><div class="qvnav"><button type="button" id="qvp" aria-label="Previous gown">‹</button><button type="button" id="qvn" aria-label="Next gown">›</button></div></div><div class="qvb" id="qvb"></div><button class="qvx" type="button" id="qvx" aria-label="Close">×</button></dialog>
 <button class="x" id="x" type="button" aria-label="Close">×</button>
 
 <section id="hello" class="sec"><div class="wrap">
@@ -584,17 +593,26 @@ occ.onchange=()=>{S.occ=occ.value;finder()};size.onchange=()=>{S.size=size.value
 const toRunway=i=>quick(i);
 /* quick view: pop the gown out over the page instead of scrolling back up */
 const Q=$("qv");let qi=0;
-function qfill(i){qi=(i+G.length)%G.length;const g=G[qi],free=isFree(g);
+function qfill(i){qi=(i+G.length)%G.length;$("qvs").classList.remove("drawn");$("qvl").innerHTML="";$("qvf").innerHTML="";const g=G[qi],free=isFree(g);
  $("qvs").style.background=`radial-gradient(110% 85% at 50% 38%,${g.wc},${g.hex})`;
  $("qvw").textContent=g.col;$("qvi").src=g.cut;$("qvi").alt=`${g.name} in ${g.col.toLowerCase()}`;
  $("qvb").innerHTML=`<p class="k">The ${esc(g.col.toLowerCase())} one</p><h2 id="qvh">${esc(g.name)}</h2>
  <p class="meta">${g.occ.map(esc).join(", ")}. ${free?"Free":"Booked"} for ${esc(nice(S.date))} (sample).</p>
- <ul class="feat">${g.feat.map(f=>`<li>${esc(f[2])}</li>`).join("")}</ul>
  <div class="row">${g.sizes.length?g.sizes.map(s=>`<span class="chip">${esc(s)}</span>`).join(""):`<span class="meta">Sizing on request</span>`}</div>
  <div class="price"><span class="meta">Hire for 4 or 8 days, from</span><b>$${g.price}</b></div>
  <div class="acts"><button class="btn" type="button" data-qbook><span>Book a fitting</span></button><a href="gown.html?id=${g.id}&date=${S.date}#gown-${g.id}">Gown page and calendar</a></div>`}
-function quick(i){clearTimeout(timer);qfill(i);if(!Q.open)Q.showModal();requestAnimationFrame(()=>requestAnimationFrame(()=>Q.classList.add("on")));setTimeout(()=>$("qvx").focus({preventScroll:true}),50)}
-function qstep(d){if(still){qfill(qi+d);return}Q.classList.add("sw");setTimeout(()=>{qfill(qi+d);$("qvi").decode().catch(()=>{}).finally(()=>Q.classList.remove("sw"))},250)}
+function qlines(){const S2=$("qvs"),I=$("qvi"),g=G[qi];S2.classList.remove("drawn");$("qvl").innerHTML="";$("qvf").innerHTML="";
+ if(!Q.open||!I.naturalWidth)return;
+ const W=S2.clientWidth,H=S2.clientHeight,bw=I.offsetWidth,bh=I.offsetHeight,s=Math.min(bw/I.naturalWidth,bh/I.naturalHeight),w=I.naturalWidth*s,h=I.naturalHeight*s,L=I.offsetLeft+(bw-w)/2,T=I.offsetTop+bh-h,n=g.feat.length;
+ const lx=Math.max(L+w*.5+w*.36,W*(W<500?.66:.7)),mw=W-lx-18;
+ const pts=g.feat.map((f,k)=>({x:L+w*f[0]/100,y:T+h*f[1]/100,ly:T+h*(.16+k*.62/Math.max(n-1,1)),t:f[2],k}));
+ $("qvl").innerHTML=pts.map(p=>{const d=`M${p.x},${p.y} C${(p.x+lx)/2},${p.y} ${(p.x+lx)/2},${p.ly} ${lx-8},${p.ly}`,len=Math.hypot(lx-p.x,p.ly-p.y)*1.3+40;return`<path d="${d}" style="--len:${len};transition-delay:${.1+p.k*.1}s"/><circle cx="${p.x}" cy="${p.y}" r="4.5" style="transition-delay:${p.k*.1}s"/>`}).join("");
+ $("qvf").innerHTML=pts.map(p=>`<li style="left:${lx}px;top:${p.ly}px;--mw:${mw}px;transition-delay:${.45+p.k*.1}s"><small>0${p.k+1}</small>${esc(p.t)}</li>`).join("");
+ requestAnimationFrame(()=>requestAnimationFrame(()=>S2.classList.add("drawn")))}
+function qdraw(d){const I=$("qvi");I.decode().catch(()=>{}).finally(()=>setTimeout(qlines,still?0:d))}
+addEventListener("resize",()=>{if(Q.open)qlines()});
+function quick(i){clearTimeout(timer);qfill(i);if(!Q.open)Q.showModal();requestAnimationFrame(()=>requestAnimationFrame(()=>Q.classList.add("on")));setTimeout(()=>$("qvx").focus({preventScroll:true}),50);qdraw(550)}
+function qstep(d){if(still){qfill(qi+d);qdraw(0);return}Q.classList.add("sw");setTimeout(()=>{qfill(qi+d);$("qvi").decode().catch(()=>{}).finally(()=>{Q.classList.remove("sw");qlines()})},250)}
 function qclose(){Q.classList.remove("on");setTimeout(()=>{Q.close();if(R.getBoundingClientRect().bottom>0&&qi!==cur)go(qi);else auto()},still?0:380)}
 Q.addEventListener("cancel",e=>{e.preventDefault();qclose()});
 Q.addEventListener("click",e=>{if(e.target===Q)qclose();if(e.target.closest("[data-qbook]")){S.gown=G[qi];qclose();forGown();setTimeout(()=>$("fitting").scrollIntoView({behavior:still?"auto":"smooth"}),still?0:420)}});
