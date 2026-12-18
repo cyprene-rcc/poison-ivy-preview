@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Poison Ivy Dress Hire · Ball gowns and formal dress hire, Perth</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="image" href="img/freya-gown.webp" fetchpriority="high"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300;0,400;1,300;1,400&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{--ease:cubic-bezier(.22,1,.36,1);--stage:#cfe2d8;--word:#ecf5f0;--ink:#141111;--mute:rgba(20,17,17,.6);--rose:#F8C9C6;--deep:#93554F;--blush:#FBF0EE;--line:rgba(20,17,17,.12);--serif:Cormorant,Georgia,serif;--sans:Figtree,system-ui,sans-serif}
@@ -492,7 +492,7 @@ let cur=0, open=false, timer=0, inView=true;
 
 /* ---------- runway ---------- */
 const track=$("track");
-track.innerHTML=G.map((g,i)=>`<button class="g" type="button" data-i="${i}" aria-label="${esc(g.name)}"><div class="rise" style="transition-delay:${.25+i*.08}s"><img src="${g.cut}" alt="" draggable="false" ${chn(g)}><div class="sh"></div></div></button>`).join("");
+track.innerHTML=G.map((g,i)=>`<button class="g" type="button" data-i="${i}" aria-label="${esc(g.name)}"><div class="rise" style="transition-delay:${.25+i*.08}s"><img src="${g.cut}" alt="" draggable="false" decoding="async" ${i?'fetchpriority="low"':'fetchpriority="high"'} ${chn(g)}><div class="sh"></div></div></button>`).join("");
 const els=[...track.children];
 function word(t){
  const w=$("word"), old=[...w.children];
@@ -653,7 +653,7 @@ $("thread").addEventListener("click",e=>{const b=e.target.closest("[data-g]");if
 const how=$("how"), hrow=$("hrow"), hcs=[...hrow.children];
 {const d=fromIso(S.date),y=d.getFullYear(),m=d.getMonth(),lead=(new Date(y,m,1).getDay()+6)%7,n=new Date(y,m+1,0).getDate();
  $("mcal").innerHTML=["M","T","W","T","F","S","S"].map(x=>`<i class="h">${x}</i>`).join("")+"<i></i>".repeat(lead)+Array.from({length:n},(_,k)=>`<i class="${k+1===d.getDate()?"on":""}">${k+1}</i>`).join("");}
-$("trio").innerHTML=[G[7],G[4],G[0]].map(g=>`<img src="${g.cut}" alt="" ${chn(g)}>`).join("");
+$("trio").innerHTML=[G[7],G[4],G[0]].map(g=>`<img src="${g.cut}" alt="" loading="lazy" ${chn(g)}>`).join("");
 function hscroll(){
  const mob=innerWidth<760;
  if(mob){hcs.forEach(h=>h.classList.add("seen"));return}
@@ -719,7 +719,7 @@ const fromGown=G.findIndex(g=>String(g.id)===PI.params.get("gown"));
 go(fromGown<0?0:fromGown); hscroll();
 if(fromGown>=0){S.gown=G[fromGown];forGown()}
 const start=()=>requestAnimationFrame(()=>B.classList.add("in"));
-document.fonts?document.fonts.ready.then(start):start();
+let started=0;const go1=()=>{if(!started++)start()};document.fonts&&document.fonts.ready.then(go1);setTimeout(go1,450);
 }
 </script>
 </body>
